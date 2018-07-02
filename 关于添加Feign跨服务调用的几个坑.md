@@ -1,15 +1,23 @@
 
-# FeignClient接口书写规范问题
-## 踩坑描述
-根据官方文档书写Clien，在写接口抽象方法时本人根据习惯，参数使用默认name，如下代码
+ # FeignClient接口书写规范问题
+ ## 踩坑描述
+ 根据官方文档书写Clien，在写接口抽象方法时本人根据习惯，参数使用默认name，如下代码
 
-> @FeignClient(name = "provider-movie")
-> public interface UserFeignClient {
->     @GetMapping("/movie/{id}")
->     Movie getMovie(**@PathVariable Long id**);//注意此处参数应该为 @PathVariable("id") Long id ，而不是 @PathVariable Long id
->     @GetMapping("/movies")
->     List<Movie> getMovies();
-> }
+import com.taimei.example.entry.Movie;
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import java.util.List;
+
+@FeignClient(name = "provider-movie")
+public interface UserFeignClient {
+
+    @GetMapping("/movie/{id}")
+    Movie getMovie(@PathVariable("id") Long id);
+
+    @GetMapping("/movies")
+    List<Movie> getMovies();
+}
 
 然后启动时报错：org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'userController': Unsatisfied dependency expressed through field 'feignClient'; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'com.taimei.example.feign.UserFeignClient': FactoryBean threw exception on object creation; nested exception is java.lang.IllegalStateException: PathVariable annotation was empty on param 0.
 	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:587) ~[spring-beans-5.0.7.RELEASE.jar:5.0.7.RELEASE]
