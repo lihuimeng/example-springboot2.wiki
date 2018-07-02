@@ -5,10 +5,10 @@
 
 >   @FeignClient(name = "provider-movie")   
 >   public interface UserFeignClient {  
->         @GetMapping("/movie/{id}")   
->         Movie getMovie(@PathVariable Long id); //错误的参数书写，应该为 @PathVariable("id") Long id   
->         @GetMapping("/movies")   
->         List<Movie> getMovies();   
+>   &ensp; &ensp; @GetMapping("/movie/{id}")   
+>   &ensp; &ensp; Movie getMovie(@PathVariable Long id); //错误的参数书写，应该为 @PathVariable("id") Long id   
+>   &ensp; &ensp; @GetMapping("/movies")   
+>   &ensp; &ensp; List<Movie> getMovies();   
 >     }   
 
 然后启动时报错：org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'userController': Unsatisfied dependency expressed through field 'feignClient'; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'com.taimei.example.feign.UserFeignClient': FactoryBean threw exception on object creation; nested exception is java.lang.IllegalStateException: PathVariable annotation was empty on param 0.
