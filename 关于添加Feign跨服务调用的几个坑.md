@@ -1,19 +1,13 @@
 
  # FeignClient接口书写规范问题
  ## 踩坑描述
- 根据官方文档书写Clien，在写接口抽象方法时本人根据习惯，参数使用默认name，如下代码
-
-import com.taimei.example.entry.Movie;
-import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import java.util.List;
-
+ 根据官方文档书写Clien，在写接口抽象方法时本人根据习惯，参数使用默认name，妥妥报错，如下代码
+![](D:\demo\m2.jpg)
 @FeignClient(name = "provider-movie")
 public interface UserFeignClient {
 
     @GetMapping("/movie/{id}")
-    Movie getMovie(@PathVariable Long id);//错误的参数书写，应该为 @PathVariable("id") Long id
+    Movie getMovie(@PathVariable Long id); //错误的参数书写，应该为 @PathVariable("id") Long id
 
     @GetMapping("/movies")
     List<Movie> getMovies();
