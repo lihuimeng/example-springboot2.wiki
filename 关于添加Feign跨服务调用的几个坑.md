@@ -4,11 +4,12 @@
  根据官方文档书写Clien，在写接口抽象方法时本人根据习惯，参数使用默认name，妥妥报错，如下代码
 
 >   @FeignClient(name = "provider-movie")   
->   public interface UserFeignClient {  
->   &ensp; &ensp; @GetMapping("/movie/{id}")   
->   &ensp; &ensp; Movie getMovie(@PathVariable Long id); //错误的参数书写，应该为 @PathVariable("id") Long id   
->   &ensp; &ensp; @GetMapping("/movies")   
->   &ensp; &ensp; List<Movie> getMovies();   
+   public interface UserFeignClient {  
+&ensp; &ensp; //下面一行代码是错误的参数书写，应该为 @PathVariable("id") Long id   
+   &ensp; &ensp; @GetMapping("/movie/{id}")   
+   &ensp; &ensp; Movie getMovie(@PathVariable Long id);  
+   &ensp; &ensp; @GetMapping("/movies")   
+   &ensp; &ensp; List<Movie> getMovies();   
 >     }   
 
 然后启动时报错：org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'userController': Unsatisfied dependency expressed through field 'feignClient'; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'com.taimei.example.feign.UserFeignClient': FactoryBean threw exception on object creation; nested exception is java.lang.IllegalStateException: PathVariable annotation was empty on param 0.
