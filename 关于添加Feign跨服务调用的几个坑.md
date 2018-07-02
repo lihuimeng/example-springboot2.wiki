@@ -2,8 +2,10 @@
  # FeignClient接口书写规范问题
  ## 踩坑描述
  根据官方文档书写Clien，在写接口抽象方法时本人根据习惯，参数使用默认name，妥妥报错，如下代码
-![](D:\demo\m2.jpg)
+
+
 @FeignClient(name = "provider-movie")
+
 public interface UserFeignClient {
 
     @GetMapping("/movie/{id}")
