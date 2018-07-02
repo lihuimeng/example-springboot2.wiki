@@ -13,7 +13,7 @@ import java.util.List;
 public interface UserFeignClient {
 
     @GetMapping("/movie/{id}")
-    Movie getMovie(@PathVariable("id") Long id);
+    Movie getMovie(@PathVariable Long id);//错误的参数书写，应该为 @PathVariable("id") Long id
 
     @GetMapping("/movies")
     List<Movie> getMovies();
