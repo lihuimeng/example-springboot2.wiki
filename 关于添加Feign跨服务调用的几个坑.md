@@ -1,7 +1,7 @@
 
 # FeignClient接口书写规范问题
-
-根据官方文档书写Clien，在写接口抽象方法时根据习惯，参数使用默认name，如下图
+## 踩坑描述
+根据官方文档书写Clien，在写接口抽象方法时本人根据习惯，参数使用默认name，如下图
 ![](D:\img1.jpg)
 然后启动时报错：org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'userController': Unsatisfied dependency expressed through field 'feignClient'; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'com.taimei.example.feign.UserFeignClient': FactoryBean threw exception on object creation; nested exception is java.lang.IllegalStateException: PathVariable annotation was empty on param 0.
 	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:587) ~[spring-beans-5.0.7.RELEASE.jar:5.0.7.RELEASE]
@@ -55,4 +55,8 @@ Caused by: java.lang.IllegalStateException: PathVariable annotation was empty on
 	at org.springframework.cloud.openfeign.FeignClientFactoryBean.getObject(FeignClientFactoryBean.java:244) ~[spring-cloud-openfeign-core-2.0.0.RELEASE.jar:2.0.0.RELEASE]
 	at org.springframework.beans.factory.support.FactoryBeanRegistrySupport.doGetObjectFromFactoryBean(FactoryBeanRegistrySupport.java:171) ~[spring-beans-5.0.7.RELEASE.jar:5.0.7.RELEASE]
 	... 32 common frames omitted
+
+## 跳坑方法
+上述写法是不对的，再FeignClient中，不能使用默认，要指定参数，
+![](D:\m2.jpg)
 
